@@ -11,7 +11,7 @@ const row = "!w-full flex items-center gap-[16px] py-[22px] border-b border-line
 export default function ContactMe({ data }: Props) {
   return (
     <section
-      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1232px] mx-auto w-full flex flex-col mt-[-40vh] z-[10] relative scroll-mt-[80px]"
+      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1400px] mx-auto w-full flex flex-col mt-[-40vh] z-[10] relative scroll-mt-[80px]"
       id="contact"
       aria-labelledby="contact-title"
     >
@@ -19,6 +19,10 @@ export default function ContactMe({ data }: Props) {
         {data.title}
       </h2>
       <p className="text-[17px] lg:text-[21px] text-muted mt-[20px] max-w-[46ch]">{data.subtitle}</p>
+      <p className="flex items-center gap-[10px] mt-[16px] text-[15px] lg:text-[17px] text-ink/80">
+        <span className="w-[8px] h-[8px] rounded-full bg-accent shrink-0" aria-hidden="true" />
+        {data.availability}
+      </p>
 
       <div className="mt-[40px] lg:mt-[64px] w-full">
         <ul className="grid grid-cols-1 md:grid-cols-2 gap-x-[64px] w-full">

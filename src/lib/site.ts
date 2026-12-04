@@ -42,3 +42,6 @@ export function breadcrumbJsonLd(items: Crumb[]) {
 
 /** Safe JSON-LD serialisation for <script type="application/ld+json"> */
 export const jsonLd = (data: unknown) => ({ __html: JSON.stringify(data).replace(/</g, '\\u003c') });
+
+/** Individual case pages (/projects/[slug]). Off for now: cards aren't links and the route redirects to /projects. */
+export const CASES_OPEN: boolean = false;

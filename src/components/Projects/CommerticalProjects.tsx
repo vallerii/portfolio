@@ -111,7 +111,8 @@ const COL: Record<number, string> = {
 
 // ─── Cell styles ─────────────────────────────────────────────────────────────
 // Plain cell: a hairline rule above the text, no box.
-const CELL = 'relative pt-4 border-t border-line';
+// Card panel: a dark, blurred backdrop so text stays readable over the sticky section title
+const CELL = 'relative rounded-md p-[18px] lg:p-[24px] bg-deep/70 backdrop-blur-md';
 // Media cell: a photo fills the whole cell, so the text needs real padding.
 const MEDIA_CELL = 'relative rounded-sm overflow-hidden p-[18px] lg:p-[24px]';
 
@@ -172,7 +173,6 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
       className="text-white px-[16px] z-[4] relative flex flex-col justify-center items-center scroll-mt-[80px]"
       ref={containerRef}
     >
-      <p className="text-[16px] lg:text-[20px] text-muted text-center max-w-[640px] mx-auto">{group.description}</p>
       <motion.h2
         ref={h2Ref}
         style={{ opacity }}
@@ -181,48 +181,43 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
         {group.title}
       </motion.h2>
 
-      <div className="grid grid-cols-7 gap-[20px] auto-rows-[minmax(200px,_auto)] max-w-[1232px] mx-auto mt-[120px]">
+      <div className="grid grid-cols-7 gap-[20px] auto-rows-[minmax(200px,_auto)] w-full max-w-[1368px] mx-auto mt-[120px]">
+
+        {/* ── Row 0 — Ukrainian in Greece, full width ──────────── */}
+        <motion.div custom={0} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
+          className={cn(CELL, 'col-span-7 row-start-1')}>
+          <ProjectCard project={projects.ukrainianingreece} locale={locale} roleLabel={roleLabel} />
+        </motion.div>
 
         {/* ── Row 1 ──────────────────────────────────────────────────────── */}
         <motion.div custom={0} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-          className="col-span-7 lg:col-span-4 row-start-1 pt-4 border-t border-line">
+          className={cn(CELL, 'col-span-7 lg:col-span-4 row-start-2')}>
           <ProjectCard project={projects.oikia} locale={locale} roleLabel={roleLabel} />
         </motion.div>
 
-        <div className="col-span-7 md:col-span-2 lg:col-span-1 lg:row-start-1 flex md:flex-col gap-[20px]">
-          <motion.div custom={1} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-            className="pt-4 border-t border-line">
-            <ProjectCard project={projects.c13} locale={locale} roleLabel={roleLabel} />
-          </motion.div>
-          <motion.div custom={2} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-            className="pt-4 border-t border-line">
-            <ProjectSmallCard project={projects.mysiteboost} locale={locale} />
-          </motion.div>
-        </div>
-
         <motion.div custom={3} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-          className="col-span-7 md:col-span-5 lg:col-span-2 lg:row-start-1 pt-4 border-t border-line">
+          className={cn(CELL, 'col-span-7 lg:col-span-3 lg:row-start-2')}>
           <ProjectCard project={projects.proptick} locale={locale} roleLabel={roleLabel} />
         </motion.div>
 
         {/* ── Row 2 ──────────────────────────────────────────────────────── */}
         <motion.div custom={4} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-          className={cn(MEDIA_CELL, 'col-span-7 md:col-span-4 lg:col-span-4 lg:row-start-2')}>
+          className={cn(MEDIA_CELL, 'col-span-7 md:col-span-4 lg:col-span-4 lg:row-start-3')}>
           <MediaBackdrop src="/projects/blackbookbykristina.png" sizes="(min-width: 1024px) 700px, 100vw" />
           <ProjectCard project={projects.blackbookbykristina} locale={locale} roleLabel={roleLabel} />
         </motion.div>
 
         <motion.div custom={5} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-          className="col-span-7 md:col-span-3 lg:col-start-5 lg:col-span-3 lg:row-start-2 lg:row-end-4 pt-4 border-t border-line">
+          className={cn(CELL, 'col-span-7 md:col-span-3 lg:col-start-5 lg:col-span-3 lg:row-start-3 lg:row-end-5')}>
           <ProjectCard project={projects.flare} locale={locale} roleLabel={roleLabel} />
         </motion.div>
 
         {/* ── Row 3 — 4 small cards + supertrade continues ──────────────── */}
-        <div className="col-span-7 lg:col-span-4 lg:row-start-3 grid grid-cols-2 md:grid-cols-4 gap-[20px]">
+        <div className="col-span-7 lg:col-span-4 lg:row-start-4 grid grid-cols-2 md:grid-cols-4 gap-[20px]">
           {[projects.pinta, projects.feecutex, projects.opps, projects.iqresidence].map((project, i) => (
             <motion.div key={project.slug} custom={6 + i} variants={itemVariants} initial="hidden"
               animate={isInView ? 'visible' : 'hidden'}
-              className={cn('pt-4 border-t border-line')}>
+              className={CELL}>
               <ProjectSmallCard project={project} locale={locale} />
             </motion.div>
           ))}
@@ -252,8 +247,8 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
           </motion.div>
         </div>
 
-        {/* ── Row 5 — IQPoint + Pershiledy under Indigo ──────────────────── */}
-        <div className="col-span-7 lg:col-span-4 grid grid-cols-1 sm:grid-cols-2 gap-[20px] items-start content-start">
+        {/* ── Row 5 — IQPoint + c13 + MySiteBoost under Indigo ───────────── */}
+        <div className="col-span-7 lg:col-span-4 grid grid-cols-1 sm:grid-cols-3 gap-[20px] items-start content-start">
           <motion.div custom={13} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
             className={cn(MEDIA_CELL, 'h-[260px]')}>
             <MediaBackdrop src={projects.iqpoint.imgUrl} sizes="(min-width: 1024px) 350px, 100vw" />
@@ -262,7 +257,12 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
 
           <motion.div custom={14} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
             className={cn(CELL, 'h-[260px]')}>
-            <ProjectSmallCard project={projects.pershiledy} locale={locale} />
+            <ProjectCard project={projects.c13} locale={locale} roleLabel={roleLabel} />
+          </motion.div>
+
+          <motion.div custom={15} variants={itemVariants} initial="hidden" animate={isInView ? 'visible' : 'hidden'}
+            className={cn(CELL, 'h-[260px]')}>
+            <ProjectSmallCard project={projects.mysiteboost} locale={locale} />
           </motion.div>
         </div>
 
@@ -271,7 +271,7 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
           const elements: React.ReactNode[] = [];
           let cursor2 = 0;
           let bIdx = 0;
-          let animI = 15;
+          let animI = 16;
 
           while (cursor2 < remainingProjects.length) {
             const block = BLOCKS[bIdx % BLOCKS.length];
@@ -294,7 +294,7 @@ export default function CommercialProjects({ locale, dict, projects }: Props) {
                     {smalls.map((project, si) => (
                       <motion.div key={project.slug} custom={animI + si} variants={itemVariants}
                         initial="hidden" animate={isInView ? 'visible' : 'hidden'}
-                        className={cn('relative pt-4 border-t border-line')}>
+                        className={CELL}>
                         <ProjectSmallCard project={project} locale={locale} />
                       </motion.div>
                     ))}

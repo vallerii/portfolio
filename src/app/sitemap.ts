@@ -1,9 +1,9 @@
 import type { MetadataRoute } from 'next';
 import { defaultLocale, localeTags, locales } from '@/i18n/config';
-import { projectSlugs } from '@/lib/projects';
 import { absoluteUrl, localePath } from '@/lib/site';
 
-const paths = ['', '/projects', ...projectSlugs.map((slug) => `/projects/${slug}`)];
+// Case pages (/projects/[slug]) are closed for now
+const paths = ['', '/projects'];
 
 export default function sitemap(): MetadataRoute.Sitemap {
   return paths.flatMap((path) =>

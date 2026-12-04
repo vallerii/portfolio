@@ -28,7 +28,7 @@ export default function ProjectPage({ project, locale, labels }: Props) {
       <video src={project.videoUrl} autoPlay loop muted playsInline poster={project.imgUrl} width={1232} height={800}
         className="rounded-md w-full h-auto" aria-label={alt} />
     ) : (
-      <Image src={project.imgUrl} alt={alt} width={1440} height={900} priority sizes="(min-width: 1264px) 1232px, 100vw"
+      <Image src={project.imgUrl} alt={alt} width={1440} height={900} priority sizes="(min-width: 1432px) 1368px, 100vw"
         className="rounded-md w-full h-auto" />
     )
   );
@@ -38,12 +38,12 @@ export default function ProjectPage({ project, locale, labels }: Props) {
       <motion.h1
         ref={h1Ref}
         style={{ opacity }}
-        className="font-bold text-[clamp(36px,6vw,104px)] uppercase tracking-[-0.03em] leading-[0.86] mt-[40px] mb-[20px] lg:mb-[60px] self-start max-w-[1232px] w-full"
+        className="font-bold text-[clamp(36px,6vw,104px)] uppercase tracking-[-0.03em] leading-[0.86] mt-[40px] mb-[20px] lg:mb-[60px] self-start max-w-[1368px] w-full"
       >
         {project.title}
       </motion.h1>
 
-      <div className="flex flex-col gap-[32px] md:gap-[48px] lg:gap-[64px] w-full max-w-[1232px] mx-auto relative">
+      <div className="flex flex-col gap-[32px] md:gap-[48px] lg:gap-[64px] w-full max-w-[1368px] mx-auto relative">
         {/* Facts */}
         <dl className="grid grid-cols-1 sm:grid-cols-2 lg:grid-cols-4 gap-[16px] text-white/90">
           <div>
@@ -112,7 +112,7 @@ export default function ProjectPage({ project, locale, labels }: Props) {
         </section>
 
         {project.gallery?.map((src) => (
-          <Image key={src} src={src} alt={alt} width={1440} height={900} sizes="(min-width: 1264px) 1232px, 100vw"
+          <Image key={src} src={src} alt={alt} width={1440} height={900} sizes="(min-width: 1432px) 1368px, 100vw"
             className="rounded-md w-full h-auto" />
         ))}
 

@@ -19,6 +19,9 @@ const itemVariants: Variants = {
 
 type Cell = { slug: string; className: string };
 
+// Same card panel as client work: dark blurred backdrop under the text
+const CELL = 'relative rounded-md p-[18px] lg:p-[24px] bg-deep/70 backdrop-blur-md';
+
 /** Layouts for the smaller project sections (same card system as client work) */
 const LAYOUTS: Record<Exclude<ProjectGroup, 'client'>, Cell[]> = {
   // [ Movingo (4 cols, 2 rows) | VP Digital (3) ]
@@ -28,10 +31,13 @@ const LAYOUTS: Record<Exclude<ProjectGroup, 'client'>, Cell[]> = {
     { slug: 'vpdigital', className: 'col-span-7 md:col-span-4 lg:col-span-3' },
     { slug: 'rag', className: 'col-span-7 md:col-span-3 lg:col-span-3' },
   ],
-  // [ Layers of the Earth (4) | post-bridge (3) ]
+  // [ Planmaneger (4) | post-bridge (3) ]
+  // [ Skilling (3) | Layers of the Earth (4) ]
   own: [
-    { slug: 'earthlayers', className: 'col-span-7 lg:col-span-4' },
+    { slug: 'planmaneger', className: 'col-span-7 lg:col-span-4' },
     { slug: 'postbridge', className: 'col-span-7 lg:col-span-3' },
+    { slug: 'skilling', className: 'col-span-7 lg:col-span-3' },
+    { slug: 'earthlayers', className: 'col-span-7 lg:col-span-4' },
   ],
 };
 
@@ -58,7 +64,6 @@ export default function ProjectSection({ group, locale, dict, projects }: Props)
       className="text-white px-[16px] z-[4] relative flex flex-col justify-center items-center scroll-mt-[80px]"
       ref={containerRef}
     >
-      <p className="text-[16px] lg:text-[20px] text-muted text-center max-w-[640px] mx-auto">{text.description}</p>
       <motion.h2
         ref={h2Ref}
         style={{ opacity }}
@@ -67,7 +72,7 @@ export default function ProjectSection({ group, locale, dict, projects }: Props)
         {text.title}
       </motion.h2>
 
-      <div className="grid grid-cols-7 gap-[20px] auto-rows-[minmax(200px,_auto)] w-full max-w-[1232px] mx-auto mt-[120px]">
+      <div className="grid grid-cols-7 gap-[20px] auto-rows-[minmax(200px,_auto)] w-full max-w-[1368px] mx-auto mt-[120px]">
         {LAYOUTS[group].map((cell, i) => {
           const project = projects[cell.slug];
           if (!project) return null;
@@ -78,7 +83,7 @@ export default function ProjectSection({ group, locale, dict, projects }: Props)
               variants={itemVariants}
               initial="hidden"
               animate={isInView ? 'visible' : 'hidden'}
-              className={`${cell.className} pt-4 border-t border-line`}
+              className={`${cell.className} ${CELL}`}
             >
               <ProjectCard project={project} locale={locale} roleLabel={dict.caseStudy.role} />
             </motion.div>

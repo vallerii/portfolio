@@ -9,7 +9,7 @@ type Props = { data: Dictionary['whatIDo']; skills: Dictionary['skills'] };
 export default function WhatIDo({ data, skills }: Props) {
   return (
     <section
-      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1232px] mx-auto w-full flex flex-col lg:flex-row-reverse items-center lg:items-start justify-between gap-[40px] "
+      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1400px] mx-auto w-full flex flex-col lg:flex-row-reverse items-center lg:items-start justify-between gap-[40px] "
       style={{ background: '', zIndex: 44 }}
       id='skills'
     >

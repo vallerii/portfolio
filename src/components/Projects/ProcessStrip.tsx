@@ -14,7 +14,7 @@ export default function ProcessStrip({ data }: Props) {
   return (
     <section
       aria-labelledby="process-strip-title"
-      className="px-[16px] max-w-[1232px] mx-auto w-full relative z-[5]"
+      className="px-[16px] max-w-[1400px] mx-auto w-full relative z-[5]"
     >
       <h2
         id="process-strip-title"

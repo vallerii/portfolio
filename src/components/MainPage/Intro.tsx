@@ -1,8 +1,8 @@
 'use client';
 
-import { motion, useScroll, useTransform } from 'framer-motion';
+import { motion } from 'framer-motion';
 import Link from 'next/link';
-import { useRef } from 'react';
+import { useEffect, useRef } from 'react';
 import { FaArrowRight, FaDownload } from 'react-icons/fa';
 import type { Dictionary } from '@/i18n/dictionaries';
 import { PERSON } from '@/lib/site';
@@ -10,21 +10,45 @@ import { PERSON } from '@/lib/site';
 type Props = { hero: Dictionary['hero'] };
 
 export default function Intro({ hero }: Props) {
-  const sectionRef = useRef(null);
-  const { scrollYProgress } = useScroll({ target: sectionRef, offset: ['start start', 'end start'] });
+  const sectionRef = useRef<HTMLElement>(null);
 
-  const scale = useTransform(scrollYProgress, [0, 0.5], [1, 0.6]);
-  const opacity = useTransform(scrollYProgress, [0, 0.5], [1, 0]);
-  const y = useTransform(scrollYProgress, [0, 0.5], [0, -100]);
+  // One wheel step inside the hero glides to the next block (and back up to the top)
+  useEffect(() => {
+    let locked = false;
+    let unlockTimer: ReturnType<typeof setTimeout> | undefined;
+
+    const onWheel = (e: WheelEvent) => {
+      const hero = sectionRef.current;
+      const next = hero?.nextElementSibling as HTMLElement | null;
+      if (!hero || !next || e.ctrlKey || Math.abs(e.deltaY) < 2) return;
+
+      const nextTop = next.getBoundingClientRect().top + window.scrollY - parseFloat(getComputedStyle(next).scrollMarginTop || '0');
+      const pos = window.scrollY;
+
+      const goDown = e.deltaY > 0 && pos < nextTop - 4;
+      const goUp = e.deltaY < 0 && pos > 4 && pos <= nextTop + 4;
+      if (!goDown && !goUp) return;
+
+      e.preventDefault();
+      if (locked) return;
+      locked = true;
+      window.scrollTo({ top: goDown ? nextTop : 0, behavior: 'smooth' });
+      clearTimeout(unlockTimer);
+      unlockTimer = setTimeout(() => (locked = false), 900);
+    };
+
+    window.addEventListener('wheel', onWheel, { passive: false });
+    return () => {
+      window.removeEventListener('wheel', onWheel);
+      clearTimeout(unlockTimer);
+    };
+  }, []);
 
   const letters = hero.name.replace(/\s+/g, '_').split('');
 
   return (
-    <section ref={sectionRef} className="relative w-full">
-      <motion.div
-        style={{ scale, opacity, y }}
-        className="sticky top-0 h-[100svh] pt-[13vh] pb-[6vh] flex flex-col items-start justify-center px-[16px] max-w-[1400px] mx-auto gap-[clamp(10px,1.6vh,20px)] w-full"
-      >
+    <section ref={sectionRef} className="relative w-full h-[100svh]">
+      <div className="h-full pt-[6vh] pb-[14vh] flex flex-col items-start justify-center px-[16px] max-w-[1400px] mx-auto gap-[clamp(20px,3.2vh,36px)] w-full">
         {/* Screen readers and search engines get the plain name; the animated letters are decorative */}
         <p className="font-[family-name:var(--font-jetBrains)] text-[13px] lg:text-[15px] uppercase tracking-[0.3em] text-accent">
           <span className="sr-only">{hero.name}. </span>
@@ -37,39 +61,31 @@ export default function Intro({ hero }: Props) {
           </span>
         </p>
 
-        <h1 className="font-bold uppercase text-[clamp(30px,4.6vw,76px)] leading-[0.95] tracking-[-0.03em] max-w-[16ch]">
+        <h1 className="font-bold uppercase whitespace-pre-line text-[clamp(34px,6.4vw,112px)] leading-[0.92] tracking-[-0.035em]">
           {hero.headline}
         </h1>
 
-        <p className="text-[17px] lg:text-[22px] font-medium text-ink/85 max-w-[30ch]">{hero.role}</p>
-
         <motion.div
-          className="flex flex-col gap-[clamp(12px,1.8vh,22px)] max-w-[760px] mt-[clamp(8px,1.6vh,24px)]"
+          className="flex flex-wrap gap-[14px] mt-[clamp(12px,3vh,40px)]"
           initial={{ opacity: 0, y: 12 }}
           animate={{ opacity: 1, y: 0 }}
-          transition={{ duration: 0.6, delay: 0.3 }}
+          transition={{ duration: 0.6, delay: 0.4 }}
         >
-          <p className="text-[16px] lg:text-[19px] leading-[1.5] text-ink/75 max-w-[56ch]">{hero.text}</p>
-
-          <div className="flex flex-wrap gap-[14px] mt-[6px]">
-            <a
-              href={PERSON.cv}
-              download
-              className="flex items-center gap-[10px] font-bold uppercase tracking-[0.08em] text-[15px] bg-accent text-deep px-[24px] py-[13px] rounded-full hover:opacity-90"
-            >
-              <FaDownload aria-hidden="true" /> {hero.downloadCv}
-            </a>
-            <Link
-              href="#contact"
-              className="flex items-center gap-[10px] font-bold uppercase tracking-[0.08em] text-[15px] border border-line px-[24px] py-[13px] rounded-full hover:border-accent"
-            >
-              <FaArrowRight aria-hidden="true" /> {hero.contact}
-            </Link>
-          </div>
-          <p className="text-[14px] lg:text-[15px] text-muted">{hero.availability}</p>
+          <a
+            href={PERSON.cv}
+            download
+            className="flex items-center gap-[10px] font-bold uppercase tracking-[0.08em] text-[15px] bg-accent text-deep px-[24px] py-[13px] rounded-full hover:opacity-90"
+          >
+            <FaDownload aria-hidden="true" /> {hero.downloadCv}
+          </a>
+          <Link
+            href="#contact"
+            className="flex items-center gap-[10px] font-bold uppercase tracking-[0.08em] text-[15px] border border-line px-[24px] py-[13px] rounded-full hover:border-accent"
+          >
+            <FaArrowRight aria-hidden="true" /> {hero.contact}
+          </Link>
         </motion.div>
-      </motion.div>
-      <div className="h-[90vh]" />
+      </div>
     </section>
   );
 }

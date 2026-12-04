@@ -1,15 +1,15 @@
 import { cn } from "@/lib/utils";
-import Link from "next/link";
 import type { Locale } from "@/i18n/config";
 import type { ViewProject } from "@/lib/projects";
 
 type Props = { project: ViewProject; locale: Locale; roleLabel: string };
 
-export default function ProjectCard({ project, locale, roleLabel }: Props) {
-  const { slug, title, description, role, stack, imgBlock, status } = project;
+// Case pages are closed for now: the card is not a link (locale kept for when they return)
+export default function ProjectCard({ project, roleLabel }: Props) {
+  const { title, description, role, stack, imgBlock, status } = project;
   return (
-    <Link href={`/${locale}/projects/${slug}`} className={cn("group cursor-pointer h-full !w-full flex flex-col gap-3 relative z-[2]")}>
-      <h3 className="text-[24px] lg:text-[30px] font-bold leading-tight group-hover:text-accent transition-colors">{title}</h3>
+    <div className={cn("h-full !w-full flex flex-col gap-3 relative z-[2]")}>
+      <h3 className="text-[24px] lg:text-[30px] font-bold leading-tight">{title}</h3>
       <p className="text-[16px] text-ink/75 max-w-[46ch]">{description}</p>
       <p className="text-[13px] uppercase tracking-[0.12em] text-muted">
         {roleLabel}: {role}
@@ -21,6 +21,6 @@ export default function ProjectCard({ project, locale, roleLabel }: Props) {
         {stack.join(" · ")}
       </p>
       {imgBlock && <div className="mt-1">{imgBlock}</div>}
-    </Link>
+    </div>
   );
 }

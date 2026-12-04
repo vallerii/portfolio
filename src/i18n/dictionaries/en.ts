@@ -2,7 +2,7 @@ const en = {
   meta: {
     homeTitle: 'Valeriia Petropavlovska — Product-minded Frontend Developer',
     homeDescription:
-      'Frontend developer who takes web products from idea to launch: structure, Next.js and TypeScript, SEO and performance. 3+ years, 20+ projects.',
+      'Frontend developer who takes web products from idea to launch: structure, Next.js and TypeScript, SEO and performance. 4 years, 20+ projects.',
     projectsTitle: 'Projects — Valeriia Petropavlovska',
     projectsDescription:
       'Client websites, end-to-end products and my own apps: real estate, travel, fintech and SaaS on Next.js.',
@@ -23,12 +23,11 @@ const en = {
   hero: {
     name: 'Valeriia Petropavlovska',
     tagline: 'Product-minded frontend developer — from idea to launched product.',
-    headline: 'From idea to launched product.',
+    headline: 'From idea\nto launched product.',
     role: 'Product-minded frontend developer',
-    text: 'I take web products from a rough idea to production: shaping the concept, planning the structure, building on Next.js and TypeScript, and launching with SEO and performance in place. 3+ years, 20+ shipped projects for clients in Europe and Ukraine.',
+    text: 'I take web products from a rough idea to production: shaping the concept, planning the structure, building on Next.js and TypeScript, and launching with SEO and performance in place. 4 years, 20+ shipped projects for clients in Europe and Ukraine.',
     downloadCv: 'Download CV',
     contact: 'Get in touch',
-    availability: 'Open to full-time remote roles and selected freelance projects.',
   },
   howIWork: {
     title: 'How I work',
@@ -67,6 +66,7 @@ const en = {
     all: 'See all projects',
   },
   contact: {
+    availability: 'Open to full-time remote roles and selected freelance projects.',
     title: 'Have a product in mind or a role to fill?',
     subtitle: 'Write to me — email or Telegram work best.',
     email: 'Email',

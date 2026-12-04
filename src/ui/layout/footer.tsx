@@ -11,7 +11,7 @@ const link = "text-[16px] lg:text-[20px] opacity-80 flex items-center gap-[8px] 
 const Footer = ({ locale, dict }: Props) => {
   const currentYear = new Date().getFullYear();
   return (
-    <footer className="px-[16px] py-[20px] w-full max-w-[1232px] mx-auto mb-[10vh] flex flex-col justify-between gap-[30px] lg:gap-[60px]">
+    <footer className="px-[16px] py-[20px] w-full max-w-[1400px] mx-auto mb-[10vh] flex flex-col justify-between gap-[30px] lg:gap-[60px]">
       <ul className="flex flex-col gap-[12px]">
         <li>
           <Link href={`/${locale}/projects`} className={link}>
