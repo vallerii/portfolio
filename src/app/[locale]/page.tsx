@@ -7,7 +7,7 @@ import { getProjectMap } from '@/lib/projects';
 import { PERSON, absoluteUrl, alternates, jsonLd, localePath } from '@/lib/site';
 
 /** Projects shown in the "Selected work" scroller, in order */
-const FEATURED = ['oikia', 'blackbookbykristina', 'movingo', 'vpdigital', 'flare'];
+const FEATURED = ['ukrainianingreece', 'oikia', 'planmaneger', 'blackbookbykristina', 'movingo', 'postbridge'];
 
 export async function generateMetadata({ params }: PageProps<'/[locale]'>): Promise<Metadata> {
   const { locale } = await params;

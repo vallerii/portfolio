@@ -262,7 +262,23 @@ export const projects = {
     ),
     imgUrl: '/projects/earthlayers.png',
   },
-  // From idea to product — client projects led end-to-end (no public links, screenshots only)
+  ukrainianingreece: {
+    title: 'Ukrainian in Greece',
+    slug: 'ukrainianingreece',
+    group: 'client',
+    showLink: true,
+    href: 'https://ukrainianingreece.gr/',
+    github: 'https://github.com/vallerii/ukrainianingreece',
+    year: '2026',
+    stack: ['Next.js 15', 'React 19', 'TypeScript', 'Tailwind 4', 'Motion', 'DatoCMS', 'Brevo API', 'Vercel Cron'],
+    imgBlock: (
+      <Image src="/projects/ukrainianingreece.webp" alt="Ukrainian Diaspora in Greece website" width={1440} height={900}
+        className="rounded-md w-full h-auto" />
+    ),
+    imgUrl: '/projects/ukrainianingreece.webp',
+    gallery: ['/projects/ukrainianingreece-2.webp'],
+  },
+  // From idea to product — client projects led end-to-end
   movingo: {
     title: 'Movingo',
     slug: 'movingo',
@@ -313,8 +329,41 @@ export const projects = {
     showLink: false,
     github: 'https://github.com/vallerii/post-bridge',
     year: '2026',
-    stack: ['Next.js', 'TypeScript', 'Supabase', 'Tailwind'],
+    stack: ['Next.js 16', 'TypeScript', 'Supabase (Auth, Postgres, Storage)', 'Server Actions', 'Tailwind 4', 'Vercel Cron'],
+    imgBlock: (
+      <Image src="/projects/postbridge.webp" alt="post-bridge app: new post screen" width={1440} height={900}
+        className="rounded-md w-full h-auto" />
+    ),
     imgUrl: '/projects/postbridge.webp',
+  },
+  planmaneger: {
+    title: 'Planmaneger',
+    slug: 'planmaneger',
+    group: 'own',
+    showLink: false,
+    github: 'https://github.com/vallerii/planmaneger',
+    year: '2026',
+    stack: ['Next.js 16', 'TypeScript', 'Supabase Auth', 'Postgres RLS', 'Realtime', 'dnd-kit', 'Tiptap', 'Tailwind 4'],
+    imgBlock: (
+      <Image src="/projects/planmaneger.webp" alt="Planmaneger project board" width={1440} height={900}
+        className="rounded-md w-full h-auto" />
+    ),
+    imgUrl: '/projects/planmaneger.webp',
+  },
+
+  skilling: {
+    title: 'Skilling',
+    slug: 'skilling',
+    group: 'own',
+    showLink: false,
+    github: 'https://github.com/vallerii/skilling',
+    year: '2026',
+    stack: ['Next.js 16', 'TypeScript', 'Supabase', 'Zod', 'Vitest', 'Telegram Bot API'],
+    imgBlock: (
+      <Image src="/projects/skilling.webp" alt="Skilling app on mobile" width={1440} height={900}
+        className="rounded-md w-full h-auto" />
+    ),
+    imgUrl: '/projects/skilling.webp',
   },
 } satisfies Record<string, ProjectMedia>;
 

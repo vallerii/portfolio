@@ -391,6 +391,39 @@ export const projectContent: Record<string, Localized> = {
   },
 
   // ───────────────────────── From idea to product ─────────────────────────
+  ukrainianingreece: {
+    en: {
+      description: 'Community platform for the United Ukrainian Diaspora in Greece, in Ukrainian, English and Greek.',
+      role: 'Solo, end-to-end · AI-native',
+      challenge:
+        'Five Ukrainian organizations in Greece needed one home online: news, events and reports, projects, useful information, donations, and a way for people to volunteer or join as an organization, in three languages.',
+      whatIDid: [
+        { title: 'Structure', text: 'Mapped the whole site: about, news, blog, events and reports, projects, useful information, contacts and donations.' },
+        { title: 'Build', text: 'Next.js 15 App Router with three languages (uk / en / el) routed in middleware, multi-layer parallax hero and motion with Motion.' },
+        { title: 'Content & forms', text: 'All content in DatoCMS. The “Volunteer” and “Join as an organization” forms write straight into the CMS through a token that can only create records.' },
+        { title: 'Newsletter', text: 'Brevo subscriptions with double opt-in per language and a monthly digest drafted automatically by a Vercel Cron job.' },
+        { title: 'Launch', text: 'Sitemap, robots, OG images, deployment on Vercel.' },
+      ],
+      decisions: 'Ukrainian without a URL prefix and /en, /el for the others; least-privilege CMS tokens for public forms; content editable by the community without a developer.',
+      result: 'Live at ukrainianingreece.gr. PageSpeed 100 / 100 / 100 / 100 on desktop (LCP 0.8 s, CLS 0.002). Built solo with Claude Code, from the first idea to launch.',
+    },
+    uk: {
+      description: 'Платформа Об’єднаної української діаспори в Греції українською, англійською та грецькою.',
+      role: 'Самостійно, повний цикл · AI-native',
+      challenge:
+        'П’ять українських організацій у Греції потребували спільного дому онлайн: новини, події та звіти, проєкти, корисна інформація, донати і можливість стати волонтером чи долучити організацію — трьома мовами.',
+      whatIDid: [
+        { title: 'Структура', text: 'Спланувала весь сайт: про нас, новини, блог, події та звіти, проєкти, корисна інформація, контакти й донати.' },
+        { title: 'Розробка', text: 'Next.js 15 App Router, три мови (uk / en / el) з роутингом у middleware, багатошаровий паралакс-герой і анімації на Motion.' },
+        { title: 'Контент і форми', text: 'Весь контент у DatoCMS. Форми «Стати волонтером» і «Долучити організацію» пишуть одразу в CMS через токен, який може лише створювати записи.' },
+        { title: 'Розсилка', text: 'Підписка через Brevo з подвійним підтвердженням для кожної мови й щомісячний дайджест, який автоматично готує Vercel Cron.' },
+        { title: 'Запуск', text: 'Sitemap, robots, OG-зображення, деплой на Vercel.' },
+      ],
+      decisions: 'Українська без префікса в URL, /en і /el для інших мов; токени CMS з мінімальними правами для публічних форм; громада редагує контент без розробника.',
+      result: 'Працює на ukrainianingreece.gr. PageSpeed 100 / 100 / 100 / 100 на десктопі (LCP 0,8 с, CLS 0,002). Зроблено самостійно з Claude Code — від ідеї до запуску.',
+    },
+  },
+
   movingo: {
     en: {
       description: 'Move-out service for rental tenants in Barcelona: deposit, admin, furniture, repairs.',
@@ -537,6 +570,63 @@ export const projectContent: Record<string, Localized> = {
         { text: 'Один редактор посту з валідацією під кожну обрану платформу.' },
       ],
       why: 'Щоб провести власний продукт через усі етапи — ідея, модель даних, авторизація, інтеграції та запуск.',
+    },
+  },
+
+  planmaneger: {
+    en: {
+      description: 'Collaborative project planner: phases, tasks, deadlines and realtime teamwork.',
+      role: 'Own product · end-to-end',
+      idea: 'Planning a launch means juggling phases, task sizes and dates. Planmaneger turns task sizes into working days and calculates phase dates and the launch date automatically, while the whole team edits the same board live.',
+      whatIDid: [
+        { text: 'Sign-in with email and password or Google (Supabase Auth, OAuth).' },
+        { text: 'Postgres schema with Row Level Security, RPC functions and triggers: only project members see a project, only the owner manages members.' },
+        { text: 'Board with phases and tasks, drag & drop (dnd-kit), automatic deadline and launch-date calculation from S–XXL sizes.' },
+        { text: 'Task cards with progress, deadline, rich-text description with checklists (Tiptap) and comments.' },
+        { text: 'Email invitations and Realtime: changes by other members appear instantly.' },
+      ],
+      why: 'To build a real multi-user product with proper data security and realtime collaboration.',
+    },
+    uk: {
+      description: 'Командний планер проєктів: фази, задачі, дедлайни й робота в реальному часі.',
+      role: 'Власний продукт · повний цикл',
+      idea: 'Планування запуску — це постійне жонглювання фазами, розмірами задач і датами. Planmaneger переводить розміри задач у робочі дні й автоматично рахує дати фаз і дату запуску, а вся команда редагує одну дошку наживо.',
+      whatIDid: [
+        { text: 'Вхід через email і пароль або Google (Supabase Auth, OAuth).' },
+        { text: 'Схема Postgres з Row Level Security, RPC-функціями й тригерами: проєкт бачать лише учасники, керує учасниками лише власник.' },
+        { text: 'Дошка з фазами й задачами, drag & drop (dnd-kit), автоматичний розрахунок дедлайнів і дати запуску за розмірами S–XXL.' },
+        { text: 'Картки задач із прогресом, дедлайном, описом з чек-листами (Tiptap) і коментарями.' },
+        { text: 'Запрошення за email і Realtime: зміни інших учасників з’являються миттєво.' },
+      ],
+      why: 'Щоб зробити справжній багатокористувацький продукт із захистом даних і спільною роботою в реальному часі.',
+    },
+  },
+  skilling: {
+    en: {
+      description: 'Duolingo-style tech interview prep: short tech checks, spaced repetition, a boss test.',
+      role: 'Own product · end-to-end',
+      status: 'In development',
+      inProgress: true,
+      idea: 'Interview theory is easy to read and hard to remember. Skilling replaces long lessons with short tech checks, brings mistakes back in the next stage with spaced repetition, and ends each level with a boss check of 10 random questions.',
+      whatIDid: [
+        { text: 'Question bank as JSON validated with Zod, seeded into Supabase Postgres via SQL migrations and scripts.' },
+        { text: 'Accounts and progress with Supabase Auth; spaced-repetition logic covered by Vitest unit tests.' },
+        { text: 'Telegram bot with a webhook and scheduled reminders, so practice becomes a daily habit.' },
+      ],
+      why: 'A product I use myself to prepare for interviews, and a place to practise backend, testing and bot integrations.',
+    },
+    uk: {
+      description: 'Підготовка до технічних співбесід у стилі Duolingo: короткі техчеки, інтервальні повторення, бос-техчек.',
+      role: 'Власний продукт · повний цикл',
+      status: 'У розробці',
+      inProgress: true,
+      idea: 'Теорію до співбесід легко прочитати й важко запам’ятати. Skilling замінює довгі уроки короткими техчеками, повертає помилки в наступному етапі через інтервальні повторення й завершує кожен рівень бос-техчеком із 10 випадкових питань.',
+      whatIDid: [
+        { text: 'Банк питань у JSON з валідацією Zod, завантаження в Supabase Postgres через SQL-міграції та скрипти.' },
+        { text: 'Акаунти й прогрес на Supabase Auth; логіка інтервальних повторень покрита unit-тестами на Vitest.' },
+        { text: 'Telegram-бот із вебхуком і запланованими нагадуваннями, щоб практика стала щоденною звичкою.' },
+      ],
+      why: 'Продукт, яким я сама користуюся для підготовки до співбесід, і місце, щоб прокачати бекенд, тести й інтеграції з ботами.',
     },
   },
 };

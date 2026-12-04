@@ -9,7 +9,7 @@ export default function HowIWork({ data }: Props) {
   return (
     <section
       id="how-i-work"
-      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1232px] mx-auto w-full relative z-[5] mt-[-40vh] scroll-mt-[80px]"
+      className="text-white px-[16px] py-[80px] lg:py-[120px] max-w-[1400px] mx-auto w-full relative z-[5] scroll-mt-[40px]"
     >
       <h2 className="text-[11vw] lg:text-[7vw] font-bold uppercase tracking-[-0.03em] leading-[0.86]">{data.title}</h2>
       <p className="text-[18px] lg:text-[24px] text-muted max-w-[640px] mt-[20px]">{data.subtitle}</p>

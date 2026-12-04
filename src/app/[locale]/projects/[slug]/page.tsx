@@ -1,10 +1,10 @@
 import type { Metadata } from 'next';
-import { notFound } from 'next/navigation';
+import { notFound, redirect } from 'next/navigation';
 import ProjectPage from '@/components/Projects/ProjectPage';
 import { hasLocale, localeTags, locales } from '@/i18n/config';
 import { fill, getDictionary } from '@/i18n/dictionaries';
 import { getProject, groupAnchor, projectSlugs } from '@/lib/projects';
-import { PERSON, absoluteUrl, alternates, jsonLd, localePath } from '@/lib/site';
+import { CASES_OPEN, PERSON, absoluteUrl, alternates, jsonLd, localePath } from '@/lib/site';
 import Breadcrumbs from '@/ui/layout/Breadcrumbs';
 
 export const dynamicParams = false;
@@ -40,6 +40,8 @@ export async function generateMetadata({ params }: PageProps<'/[locale]/projects
 export default async function CasePage({ params }: PageProps<'/[locale]/projects/[slug]'>) {
   const { locale, slug } = await params;
   if (!hasLocale(locale)) notFound();
+  // Case pages are closed for now — send visitors to the full projects list
+  if (!CASES_OPEN) redirect(localePath(locale, '/projects'));
   const project = getProject(slug, locale);
   if (!project) notFound();
   const dict = getDictionary(locale);

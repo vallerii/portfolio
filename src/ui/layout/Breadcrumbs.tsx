@@ -8,7 +8,7 @@ export default function Breadcrumbs({ items, label }: Props) {
   return (
     <>
       <script type="application/ld+json" dangerouslySetInnerHTML={jsonLd(breadcrumbJsonLd(items))} />
-      <nav aria-label={label} className="w-full max-w-[1232px] mx-auto px-[16px] relative z-[5]">
+      <nav aria-label={label} className="w-full max-w-[1400px] mx-auto px-[16px] relative z-[5]">
         <ol className="flex flex-wrap items-center gap-x-2 gap-y-1 text-[14px] text-white/60">
           {items.map((item, i) => {
             const last = i === items.length - 1;
